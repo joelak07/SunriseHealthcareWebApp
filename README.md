@@ -1,70 +1,89 @@
-# Getting Started with Create React App
+# Sunrise Healthcare
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A hospital appointment management web app with separate experiences for **patients**, **doctors** and **administrators**. Patients book consultations and lab tests, doctors manage their schedule and send diagnoses, and admins manage the hospital's doctors.
 
-## Available Scripts
+**Live demo:** [sunrisehealthcare.vercel.app](https://sunrisehealthcare.vercel.app)
 
-In the project directory, you can run:
+> This repository is the React frontend. It talks to a separate REST backend (`hospital-appointment-backend`, hosted on Render).
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Patients
+- **Book a consultation:** pick a specialty and doctor, then choose a date and an available time slot. Availability is checked in real time.
+- **Book a lab test:** choose a test, date and slot.
+- **Check appointment status:** enter your email and verify with a one-time password (OTP) to see upcoming and previous appointments.
+- **Confirmation screen** after a successful booking.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Doctors
+- Secure login (role-based routing after authentication).
+- **Dashboard** with today's appointments, plus search by date or patient name.
+- **Send a diagnosis** to the patient and mark appointments complete.
+- **Profile** page with password change.
 
-### `npm test`
+### Administrators
+- **Admin dashboard** to create, update and delete doctors and view their specialties.
+- Manage lab test appointments.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tech Stack
 
-### `npm run build`
+| Layer | Technology |
+|-------|------------|
+| Frontend | React 18, React Router 6 (HashRouter) |
+| UI | React Bootstrap, Bootstrap 5, Material UI icons, Font Awesome |
+| HTTP | Axios |
+| Notifications | React Toastify |
+| Backend (separate repo) | REST API on Render |
+| Hosting | Vercel |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Getting Started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
+- Node.js 16+ and npm
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Installation
 
-### `npm run eject`
+```bash
+git clone https://github.com/joelak07/SunriseHealthcareWebApp.git
+cd SunriseHealthcareWebApp
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The app runs at [http://localhost:3000](http://localhost:3000). By default it uses the hosted backend at `https://hospital-appointment-backend.onrender.com`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Production build
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run build
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project Structure
 
-## Learn More
+```
+src/
+├── App.js              # Route definitions
+├── Assets/             # Images and logos
+└── components/
+    ├── Home.jsx, About.jsx, Navbar.jsx, Footjer.jsx
+    ├── Appointment.jsx, Test.jsx, Confirmed.jsx      # Patient booking flow
+    ├── Status.jsx, Otp.jsx, VerifiedStatus.jsx, PrevStatus.jsx  # OTP status check
+    ├── Login.jsx                                     # Doctor/admin login
+    ├── DocDashboard.jsx, MyAppointments.jsx, DocProfile.jsx      # Doctor portal
+    └── AdminDashboard.jsx                            # Admin portal
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Routes
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Path | Page |
+|------|------|
+| `/` | Home |
+| `/appointment` | Book a consultation |
+| `/test` | Book a lab test |
+| `/status` → `/patient/otp` → `/verifiedStatus` | Check appointment status with OTP |
+| `/login` | Doctor / admin login |
+| `/doctor/dashboard`, `/doctor/appointments`, `/doctor/profile` | Doctor portal |
+| `/admin/dashboard` | Admin portal |
 
-### Code Splitting
+## Team
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built as a team project. See the [contributors](https://github.com/joelak07/SunriseHealthcareWebApp/graphs/contributors) page.
