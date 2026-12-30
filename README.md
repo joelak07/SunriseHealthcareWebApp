@@ -28,8 +28,9 @@ A hospital appointment management web app with separate experiences for **patien
 
 | Layer | Technology |
 |-------|------------|
-| Frontend | React 18, React Router 6 (HashRouter) |
-| UI | React Bootstrap, Bootstrap 5, Material UI icons, Font Awesome |
+| Frontend | React 18, React Router 7 (HashRouter) |
+| UI | Material UI icons, Font Awesome |
+| Build tool | Vite |
 | HTTP | Axios |
 | Notifications | React Toastify |
 | Backend (separate repo) | REST API on Render |
@@ -38,7 +39,7 @@ A hospital appointment management web app with separate experiences for **patien
 ## Getting Started
 
 ### Prerequisites
-- Node.js 16+ and npm
+- Node.js 22.12+ and npm
 
 ### Installation
 
@@ -61,7 +62,7 @@ npm run build
 
 ```
 src/
-├── App.js              # Route definitions
+├── App.jsx             # Route definitions
 ├── Assets/             # Images and logos
 └── components/
     ├── Home.jsx, About.jsx, Navbar.jsx, Footjer.jsx
