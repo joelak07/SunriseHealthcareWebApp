@@ -4,7 +4,6 @@ import Axios from "axios";
 import PatientObjPrev from "./PatientObjPrev";
 import TestObjPrev from "./TestObjPrev";
 import "./prevStatus.css";
-import { border } from "@mui/system";
 
 function PrevStatus() {
   const navigate = useNavigate();
